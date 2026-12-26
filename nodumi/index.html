@@ -133,7 +133,7 @@
               visualization from prerecorded or real-time MIDI input
             </li>
             <li>
-              seven unique display modes
+              ten unique display modes
 
               <a class="main-link text-cond" href="#mode" 
                  aria-label="display modes" onclick="setState(bt.s3)">available (<i class="las la-camera"></i>)</a>,
@@ -145,7 +145,7 @@
               algorithmic color palette generation from a background image 
             </li>
             <li>
-              real-time sheet music generation from files or live input, with beams, ties, rests and two voices per staff (in development)
+              real-time sheet music generation from files or live input, with beams, ties, rests and two voices per staff
             </li>
             <li>
               particle generation for currently active notes
@@ -184,64 +184,84 @@
               <br>
 
               <div class="info-block">
-                <span class="text-mode text-cond">voronoi</span>
+                <span class="text-mode text-cond">bar</span>
 
                 <br>
                 <div class="text-mode-inner">
-                  <img src="image/voronoi.png" class="mi" alt="display mode: voronoi" onclick="imageCenter('voronoi')" >
-                  voronoi cells separate notes
+                  <img src="image/bar.png" class="mi" alt="display mode: bar" onclick="imageCenter('bar')">
+                  the simplest display mode
                 </div>
 
-                <span class="text-mode text-cond">loop</span>
+                <span class="text-mode text-cond">ball</span>
 
                 <br>
                 <div class="text-mode-inner">
-                  <img src="image/loop.png" class="mi" alt="display mode: loop" onclick="imageCenter('loop')" >
-                  lines draw in from note to note as they play
+                  <img src="image/ball.png" class="mi" alt="display mode: ball" onclick="imageCenter('ball')">
+                  balls follow the current time and shrink as notes play
                 </div>
 
                 <span class="text-mode text-cond">fft</span>
 
                 <br>
                 <div class="text-mode-inner">
-                  <img src="image/fft.png" class="mi" alt="display mode: fft" onclick="imageCenter('fft')" >
+                  <img src="image/fft.png" class="mi" alt="display mode: fft" onclick="imageCenter('fft')">
                   a modelled piano spectrum, split by track
-                </div>
-                
-                <span class="text-mode text-cond">pulse</span>
-                
-                <br>
-                
-                <div class="text-mode-inner">
-                  <img src="image/pulse.png" class="mi" alt="display mode: pulse" onclick="imageCenter('pulse')">
-                  pulse highlights active notes
                 </div>
 
                 <span class="text-mode text-cond">line</span>
-                  
+
                 <br>
-                
                 <div class="text-mode-inner">
                   <img src="image/line.png" class="mi" alt="display mode: line" onclick="imageCenter('line')">
-                  bezier curves connect adjacent notes
-                </div>
-                
-                <span class="text-mode text-cond">ball</span>
-
-                <br>
-                
-                <div class="text-mode-inner">
-                  <img src="image/ball.png" class="mi" alt="display mode: ball" onclick="imageCenter('ball')">
-                  temporal separation through variably-sized circles
+                  smooth curves join notes into voices
                 </div>
 
-                <span class="text-mode text-cond">bar</span>
-
+                <span class="text-mode text-cond">loop</span>
 
                 <br>
                 <div class="text-mode-inner">
-                  <img src="image/bar.png" class="mi" alt="display mode: bar" onclick="imageCenter('bar')">
-                  the simplest display mode
+                  <img src="image/loop.png" class="mi" alt="display mode: loop" onclick="imageCenter('loop')">
+                  lines draw in from note to note as they play
+                </div>
+
+                <span class="text-mode text-cond">pulse</span>
+
+                <br>
+                <div class="text-mode-inner">
+                  <img src="image/pulse.png" class="mi" alt="display mode: pulse" onclick="imageCenter('pulse')">
+                  pulses travel from note to note
+                </div>
+
+                <span class="text-mode text-cond">strings</span>
+
+                <br>
+                <div class="text-mode-inner">
+                  <img src="image/strings.png" class="mi" alt="display mode: strings" onclick="imageCenter('strings')">
+                  each key is a string that swings when struck
+                </div>
+
+                <span class="text-mode text-cond">orbit</span>
+
+                <br>
+                <div class="text-mode-inner">
+                  <img src="image/orbit.png" class="mi" alt="display mode: orbit" onclick="imageCenter('orbit')">
+                  measures wrap around a circle, with low keys inside
+                </div>
+
+                <span class="text-mode text-cond">tonnetz</span>
+
+                <br>
+                <div class="text-mode-inner">
+                  <img src="image/tonnetz.png" class="mi" alt="display mode: tonnetz" onclick="imageCenter('tonnetz')">
+                  notes placed by harmony, with a path through the chords
+                </div>
+
+                <span class="text-mode text-cond">voronoi</span>
+
+                <br>
+                <div class="text-mode-inner">
+                  <img src="image/voronoi.png" class="mi" alt="display mode: voronoi" onclick="imageCenter('voronoi')">
+                  voronoi cells separate notes, and light up with them
                   <br>
                 </div>
               </div>
