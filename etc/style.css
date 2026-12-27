@@ -7,6 +7,9 @@
   --header-height: 100px;
   --footer-height: 35px;
 }
+.kalisu {
+  --col-sel-link:  #d7263d;             /* red of the kalisu logo */
+}
 a {
   text-decoration: none;
   color: var(--col-text);
@@ -112,7 +115,7 @@ hr {
 .code-item {
   margin-bottom: 7px;
 }
-.code-item > span, .s2 > span, .s3 > span, .mode-page > span, .mode-view {
+.code-item > span, .s2 > span, .s3 > span, .mode-side > span, .mode-list {
   margin-left: 18px;
 }
 .code-info {
@@ -150,7 +153,11 @@ iframe {
   font-size: 100px;
 }
 #text-icon {
-  transform: translate(0px, -8px);
+  transform: translate(0px, -15px);
+}
+.kalisu #text-icon {
+  /* centers the name on the middle of the logo */
+  transform: translate(0px, 2.6px);
 }
 #svg-icon, #text-icon {
   fill: var(--col-sel-link);
@@ -167,60 +174,78 @@ iframe {
   font-family: 'Fira Sans Condensed', 'sans-serif';
 }
 .text-mode {
-  font-size: 30px;
+  font-size: 20px;
 }
-.text-mode-inner {
-  margin-left: 18px;
-}
-.info-block, .mi {
+.info-block {
   display: block;
 }
-.mi {
-  width: 200px;
-  opacity: 0.8;
-  transition: opacity 0.2s ease-in-out; 
-  cursor: pointer;
-  margin-bottom: 8px;
-}
-.mi:hover {
-  opacity: 1;
-  transition: opacity 0.2s ease-in-out; 
-}
 .mode-page {
-  /* fills the window between the header and footer, so only the mode list scrolls */
+  /* picture is as large as the window allows, and modes fill the width left beside it */
+  --mode-height: calc(100vh - var(--header-height) - var(--footer-height) - 40px);
+  --mode-width: min(100vw - 450px, (var(--mode-height) - 30px) * 16 / 9);
+  display: flex;
+  height: min(var(--mode-height), max(var(--mode-width) * 9 / 16 + 30px, 620px));
+}
+.mode-side {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--header-height) - var(--footer-height) - 40px);
-}
-.mode-view {
-  flex: 1;
-  min-height: 0;
-  margin-top: 20px;
-}
-.mode-view .ifc-l {
-  max-width: none;
-  width: 220px;
-  flex-shrink: 0;
-  overflow-y: auto;
-  padding-right: 12px;
-}
-.mic {
   flex: 1;
   min-width: 0;
+}
+.mode-side h2 {
+  margin: 0;
+}
+.mode-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(60px, 1fr);
+  gap: 12px 16px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+  overflow-y: auto;
+}
+.mode-list.mode-few {
+  grid-template-columns: 1fr;
+}
+.mode {
+  container-type: size;
+}
+.mode .text-mode {
+  display: block;
+  margin: 0;
+  line-height: 24px;
+}
+.mode a:hover .text-mode, .mode-active .text-mode {
+  color: var(--col-sel-link);
+  transition: color 0.18s ease-in-out;
+}
+.mode-text {
+  display: none;
+}
+.mi {
+  /* whole picture, as large as its cell allows below the name */
+  display: block;
+  box-sizing: border-box;
+  width: min(100cqw, (100cqh - 28px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin-top: 4px;
+  border: 2px solid transparent;
+}
+.mode-active .mi {
+  border-color: var(--col-sel-link);
+}
+.mic {
+  width: var(--mode-width);
   margin-left: 30px;
 }
 #idisp {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  margin: 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
 }
-.if { /* info flex */
-  display:flex !important;
-  flex-direction: row;
-}
-.ifc-l {
-  max-width: 200px;
+.icap {
+  margin-top: 8px;
 }
 @media screen and (max-width: 1200px) {
   header {
@@ -233,6 +258,40 @@ iframe {
   .logo {
     width: 70%;
     height: 70%;
+  }
+}
+@media screen and (max-height: 760px) {
+  .mode-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media screen and (max-aspect-ratio: 13/10) {
+  /* tall windows have the picture above the modes */
+  .mode-page {
+    --mode-width: 100%;
+    flex-direction: column;
+    height: auto;
+  }
+  .mode-side {
+    display: contents;
+  }
+  .mic {
+    order: 1;
+    margin: 20px 0 0 0;
+  }
+  .mode-list {
+    order: 2;
+    grid-template-columns: repeat(5, 1fr);
+    margin-left: 0;
+  }
+  .mode-list.mode-few {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mode {
+    container-type: normal;
+  }
+  .mi {
+    width: 100%;
   }
 }
 @media screen and (min-width: 800px) {
@@ -253,20 +312,34 @@ iframe {
   .text-list {
     padding-left: 30px;
   }
-  .ifc-l {
-    max-width: 100%;
+  .mode-page {
+    display: block;
+    height: auto;
+  }
+  .mode-side, .mode-list {
+    display: block;
+  }
+  .mode-list {
+    margin-left: 18px;
+  }
+  .mode-text {
+    display: block;
+    margin-top: 4px;
+  }
+  .mode-active .text-mode {
+    color: var(--col-text);
+  }
+  .mode {
+    container-type: normal;
+    margin-bottom: 20px;
   }
   .mi {
-    opacity: 1;
     width: 100%;
+  }
+  .mode-active .mi {
+    border-color: transparent;
   }
   .mic {
     display: none;
-  }
-  .mode-page {
-    height: auto;
-  }
-  .mode-view .ifc-l {
-    overflow-y: visible;
   }
 }

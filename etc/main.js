@@ -89,8 +89,28 @@ window.addEventListener('popstate', function(event) {
   parseAnchor();  // navigation-related logic
 });
 
+document.addEventListener("click", function(event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (link === null || event.ctrlKey || event.shiftKey || event.metaKey) {
+    return;
+  }
+  event.preventDefault();
+  const anchor = link.getAttribute("href").substr(1);
+  if (history.state === null || history.state.anchor !== anchor) {
+    history.pushState({anchor: anchor}, "", window.location.pathname);
+  }
+  parseAnchor();
+});
+
 function parseAnchor() {
+  // anchor is kept in the history entry, so the url bar doesn't show it
   var anchor = window.location.hash.substr(1);
+  if (anchor !== "") {
+    history.replaceState({anchor: anchor}, "", window.location.pathname);
+  }
+  else if (history.state !== null) {
+    anchor = history.state.anchor;
+  }
   var state = bt.s1;
   var stateClass = "s1";
   if (anchor === "home") {
@@ -116,6 +136,7 @@ function parseAnchor() {
   setState(state);
   var el = document.getElementsByClassName(stateClass);
   for (let i = 0; i < el.length; i++) {
+    el[i].offsetHeight; // applies opacity of 0 first, or there is no fade
     el[i].style.opacity = 1;
   }
 }
@@ -132,6 +153,22 @@ function svgHover(out) {
 }
 
 function imageCenter(state) {
-  document.getElementById("idisp").src = "image/" + state + ".png";
-  document.getElementById("idisp").alt = "display mode: " + state;
+  const link = "image/" + state + ".png";
+  const mode = document.getElementById("m-" + state);
+  const active = document.querySelector(".mode-active");
+
+  if (active !== null) {
+    active.classList.remove("mode-active");
+  }
+  mode.classList.add("mode-active");
+
+  const picture = document.getElementById("idisp");
+  picture.src = link;
+  picture.alt = picture.alt.split(":")[0] + ": " + state;
+  document.getElementById("ilink").href = link;
+  document.getElementById("iname").textContent = state;
+  document.getElementById("itext").textContent = mode.querySelector(".mode-text").textContent;
+
+  // viewer is hidden on narrow screens, so the link opens the picture instead
+  return document.querySelector(".mic").offsetParent === null;
 }

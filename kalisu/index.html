@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="kalisu">
+  <head>
+    <title>iika-re</title> 
+    <meta http-equiv="Content-Security-Policy" content="style-src 'self' 'unsafe-inline' https://fonts.gstatic.com https://fonts.googleapis.com https://maxst.icons8.com; script-src 'self' 'unsafe-inline' https://ajax.googleapis.com">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="kalisu: piano score reader">
+    <meta name="theme-color" content="#f0f4ef"/>
+    <meta charset="utf-8"/> 
+
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <link rel="stylesheet" href="../etc/style.css"> 
+    
+    <link rel="preconnect" href="https://fonts.gstatic.com/"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300&family=Fira+Sans+Condensed:wght@400&display=swap" rel="stylesheet"/>
+
+    <link rel="preload" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css" as="style">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css" media="print" onload="this.media='all'">
+
+    <script type="text/javascript" src="../etc/main.js"></script>
+  </head>
+  <body onload="parseAnchor(); imageCenter('systems')">
+    <div class="header">
+      <div class="header-content">
+        <a aria-label="home" href="#home" class="hic" id="s1" class="header-active" onclick="setState(bt.s1)">
+          <i class="las la-home"></i>
+        </a>
+      </div>
+      <div class="header-content">
+        <a aria-label="start" href="#start" class="hic" id="s2" onclick="setState(bt.s2)">
+          <i class="las la-question-circle"></i>
+        </a>
+      </div>
+      <div class="header-content">
+        <a aria-label="navigation" href="#mode" class="hic" id="s3" onclick="setState(bt.s3)">
+          <i class="las la-camera"></i>
+        </a>
+      </div>
+    </div>
+    <hr>
+    <div class="content">
+      <div class="s1 main-content">
+        <div class="logo-box">
+          <div class="logo">
+
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -85.7 156 171.4">
+              <defs>
+                <path id="petal" d="M-11.97,-5.30C-15.78,-8.21 -19.89,-12.19 -23.08,-16.19C-26.27,-20.19 -28.54,-24.21 -28.67,-27.16C-28.99,-35.61 -21.49,-47.12 -13.86,-56.83C-6.24,-66.54 1.18,-74.89 -0.05,-80.26C7.97,-75.77 13.48,-65.88 16.93,-57.05C20.38,-48.22 21.76,-40.42 21.76,-40.42C21.41,-43.32 19.04,-49.46 15.24,-55.09C11.45,-60.71 6.25,-65.82 0.43,-67.02C-3.96,-63.27 -9.23,-56.26 -13.30,-48.80C-17.38,-41.34 -20.20,-33.37 -20.01,-28.64C-19.76,-23.38 -15.93,-17.29 -11.82,-12.41C-7.71,-7.52 -3.33,-3.83 -1.81,-3.12C-3.60,-2.14 -9.47,0.69 -15.50,3.01C-21.52,5.32 -27.88,7.24 -30.54,6.89C-31.46,6.90 -32.39,6.76 -33.30,6.47C-34.20,6.18 -35.08,5.75 -35.89,5.18C-33.89,4.00 -31.67,2.78 -29.52,1.88C-27.37,0.97 -25.30,0.38 -23.61,0.43C-18.72,0.60 -14.50,0.16 -12.17,-0.83C-9.84,-1.82 -9.32,-3.34 -11.97,-5.30Z"/>
+              </defs>
+              <title>kalisu</title>
+              <g id="svg-icon">
+              <a href="#start" aria-label="learn more" onclick="setState(bt.s2)" onmouseover="svgHover(false)" onmouseout="svgHover(true)">
+                <use href="#petal"/>
+                <use href="#petal" transform="rotate(72)"/>
+                <use href="#petal" transform="rotate(144)"/>
+                <use href="#petal" transform="rotate(216)"/>
+                <use href="#petal" transform="rotate(288)"/>
+              </a>
+              </g>
+            </svg>
+          </div>
+          <div class="logo-text text-cond">
+            <a href="#start" id="text-icon" onclick="setState(bt.s2)" onmouseover="svgHover(false)" onmouseout="svgHover(true)">
+              kalisu
+            </a>
+          </div>
+        </div>
+        <a class="main-link text-cond" href="#start" onclick="setState(bt.s2)">
+          more 
+          <i class="las la-long-arrow-alt-right"></i>
+        </a>
+      </div>
+      <div class="s2 main-content">
+        <h2>overview</h2>
+        <span class="info-block">
+          <span class="text-cond">kalisu</span>is a piano score reader, with navigation by system or group of systems
+         
+          <br>
+          <br>
+
+          the full source code is
+          <a class="main-link text-cond" href="https://github.com/iikare/kalisu" 
+             aria-label="github">available (<i class="lab la-github"></i>)</a>,
+           along with build instructions
+          <br>
+
+          currently, only <span class="text-cond">linux</span>and <span class="text-cond">windows</span>are supported
+
+          <br>
+          <br>
+          <span class="text-cond">
+            ಕಲಿಸು (teach)
+            <i class="las la-long-arrow-alt-right"></i>
+            kalisu
+          </span>
+        </span>
+        <h2>features</h2>
+        <span class="info-block">
+          <ul class="text-list">
+            <li>
+              computer vision-based detection of staves and systems
+            </li>
+            <li>
+              navigation by system or group of systems is
+
+              <a class="main-link text-cond" href="#mode" 
+                 aria-label="navigation" onclick="setState(bt.s3)">available (<i class="las la-camera"></i>)</a>
+            </li>
+            <li>
+              hatching to indicate cut off systems
+            </li>
+            <li>
+              pages always rendered at window width
+            </li>
+            <li>
+              pdf loading from a file dialog, drag and drop, or the command line
+            </li>
+          </ul>
+        </span>
+        <h2>controls</h2>
+        <span class="info-block">
+          <ul class="text-list">
+            <li>
+              <span class="text-cond">ctrl-o</span>– open a pdf
+            </li>
+            <li>
+              <span class="text-cond">space, page down, or w</span>– next system that is cut off
+            </li>
+            <li>
+              <span class="text-cond">page up or b</span>– previous system
+            </li>
+            <li>
+              <span class="text-cond">mouse wheel, up, or down</span>– scroll
+            </li>
+            <li>
+              <span class="text-cond">home or g</span>– start of the score
+            </li>
+            <li>
+              <span class="text-cond">end or shift-g</span>– end of the score
+            </li>
+            <li>
+              <span class="text-cond">ctrl-i</span>– program info
+            </li>
+            <li>
+              <span class="text-cond">ctrl-w</span>– close the score, or the program if no score is open
+            </li>
+          </ul>
+        </span>
+        <a class="main-link text-cond" href="#mode" onclick="setState(bt.s3)">
+          more 
+          <i class="las la-long-arrow-alt-right"></i>
+        </a>
+      </div>
+      <div class="s3 main-content proj">
+        <div class="mode-page">
+          <div class="mode-side">
+            <h2>navigation</h2> 
+            <span class="info-block">
+              the score is debussy's première arabesque, from the
+              <a class="main-link text-cond" href="https://www.mutopiaproject.org">mutopia project</a>
+            </span>
+
+            <div class="mode-list mode-few">
+
+              <div class="mode" id="m-systems">
+                <a href="image/systems.png" onclick="return imageCenter('systems')">
+                  <span class="text-mode text-cond">systems</span>
+                  <img src="image/systems.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
+                  arrows mark the breaks between systems
+                </div>
+              </div>
+
+              <div class="mode" id="m-hatching">
+                <a href="image/hatching.png" onclick="return imageCenter('hatching')">
+                  <span class="text-mode text-cond">hatching</span>
+                  <img src="image/hatching.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
+                  hatching marks a system that is cut off by the window
+                </div>
+              </div>
+
+              <div class="mode" id="m-next">
+                <a href="image/next.png" onclick="return imageCenter('next')">
+                  <span class="text-mode text-cond">next</span>
+                  <img src="image/next.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
+                  space moves the hatched system to the top
+                </div>
+              </div>
+
+              <div class="mode" id="m-pages">
+                <a href="image/pages.png" onclick="return imageCenter('pages')">
+                  <span class="text-mode text-cond">pages</span>
+                  <img src="image/pages.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
+                  pages follow one another without a gap
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mic">
+            <a href="image/systems.png" id="ilink">
+              <img src="image/systems.png" id="idisp" alt="navigation: systems" loading="lazy" decoding="sync">
+            </a>
+            <div class="icap">
+              <span class="main-link text-cond" id="iname"></span>–
+              <span id="itext"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <hr class="sepb">
+    <div class="footer" id="footer">
+      <i class="las la-copyright"></i>
+      <script>
+        document.getElementById('footer').innerHTML += "&nbsp;2016-" +(new String(new Date().getFullYear())).slice(-2) + " ";
+      </script>
+      iika-re
+    </div>
+  </body>
+</html>

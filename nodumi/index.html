@@ -14,35 +14,14 @@
     
     <link rel="preconnect" href="https://fonts.gstatic.com/"/>
     <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300&family=Fira+Sans+Condensed:wght@400&display=swap" rel="stylesheet"/>
 
     <link rel="preload" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css" as="style">
     <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css" media="print" onload="this.media='all'">
 
     <script type="text/javascript" src="../etc/main.js"></script>
-    <script>
-      // the mode list is the only part of the page that scrolls, so the wheel scrolls it from anywhere
-      window.addEventListener("wheel", function(event) {
-        const list = document.querySelector(".mode-view .ifc-l");
-        const viewer = document.querySelector(".mode-view .mic");
-        // on narrow screens the viewer is hidden and the whole page scrolls instead
-        if (list === null || list.offsetParent === null || viewer.offsetParent === null || list.contains(event.target)) {
-          return;
-        }
-        let dy = event.deltaY;
-        if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) {
-          dy *= 16;
-        }
-        else if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) {
-          dy *= list.clientHeight;
-        }
-        list.scrollBy({top: dy});
-        event.preventDefault();
-      }, {passive: false});
-    </script>
   </head>
-  <body onload="parseAnchor()">
+  <body onload="parseAnchor(); imageCenter('bar')">
     <div class="header">
       <div class="header-content">
         <a aria-label="home" href="#home" class="hic" id="s1" class="header-active" onclick="setState(bt.s1)">
@@ -173,101 +152,122 @@
       </div>
       <div class="s3 main-content proj">
         <div class="mode-page">
-          <h2>display modes</h2> 
-          <span class="info-block">
-            this page is under construction
-          </span>
+          <div class="mode-side">
+            <h2>display modes</h2> 
+            <span class="info-block">
+              this page is under construction
+            </span>
 
-          <div class="if mode-view">
-            <div class="ifc ifc-l">
+            <div class="mode-list">
 
-              <br>
-
-              <div class="info-block">
-                <span class="text-mode text-cond">bar</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/bar.png" class="mi" alt="display mode: bar" onclick="imageCenter('bar')">
+              <div class="mode" id="m-bar">
+                <a href="image/bar.png" onclick="return imageCenter('bar')">
+                  <span class="text-mode text-cond">bar</span>
+                  <img src="image/bar.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   the simplest display mode
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">ball</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/ball.png" class="mi" alt="display mode: ball" onclick="imageCenter('ball')">
+              <div class="mode" id="m-ball">
+                <a href="image/ball.png" onclick="return imageCenter('ball')">
+                  <span class="text-mode text-cond">ball</span>
+                  <img src="image/ball.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   balls follow the current time and shrink as notes play
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">fft</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/fft.png" class="mi" alt="display mode: fft" onclick="imageCenter('fft')">
+              <div class="mode" id="m-fft">
+                <a href="image/fft.png" onclick="return imageCenter('fft')">
+                  <span class="text-mode text-cond">fft</span>
+                  <img src="image/fft.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   a modelled piano spectrum, split by track
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">line</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/line.png" class="mi" alt="display mode: line" onclick="imageCenter('line')">
+              <div class="mode" id="m-line">
+                <a href="image/line.png" onclick="return imageCenter('line')">
+                  <span class="text-mode text-cond">line</span>
+                  <img src="image/line.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   smooth curves join notes into voices
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">loop</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/loop.png" class="mi" alt="display mode: loop" onclick="imageCenter('loop')">
+              <div class="mode" id="m-loop">
+                <a href="image/loop.png" onclick="return imageCenter('loop')">
+                  <span class="text-mode text-cond">loop</span>
+                  <img src="image/loop.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   lines draw in from note to note as they play
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">pulse</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/pulse.png" class="mi" alt="display mode: pulse" onclick="imageCenter('pulse')">
+              <div class="mode" id="m-pulse">
+                <a href="image/pulse.png" onclick="return imageCenter('pulse')">
+                  <span class="text-mode text-cond">pulse</span>
+                  <img src="image/pulse.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   pulses travel from note to note
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">strings</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/strings.png" class="mi" alt="display mode: strings" onclick="imageCenter('strings')">
+              <div class="mode" id="m-strings">
+                <a href="image/strings.png" onclick="return imageCenter('strings')">
+                  <span class="text-mode text-cond">strings</span>
+                  <img src="image/strings.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   each key is a string that swings when struck
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">orbit</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/orbit.png" class="mi" alt="display mode: orbit" onclick="imageCenter('orbit')">
+              <div class="mode" id="m-orbit">
+                <a href="image/orbit.png" onclick="return imageCenter('orbit')">
+                  <span class="text-mode text-cond">orbit</span>
+                  <img src="image/orbit.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   measures wrap around a circle, with low keys inside
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">tonnetz</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/tonnetz.png" class="mi" alt="display mode: tonnetz" onclick="imageCenter('tonnetz')">
+              <div class="mode" id="m-tonnetz">
+                <a href="image/tonnetz.png" onclick="return imageCenter('tonnetz')">
+                  <span class="text-mode text-cond">tonnetz</span>
+                  <img src="image/tonnetz.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   notes placed by harmony, with a path through the chords
                 </div>
+              </div>
 
-                <span class="text-mode text-cond">voronoi</span>
-
-                <br>
-                <div class="text-mode-inner">
-                  <img src="image/voronoi.png" class="mi" alt="display mode: voronoi" onclick="imageCenter('voronoi')">
+              <div class="mode" id="m-voronoi">
+                <a href="image/voronoi.png" onclick="return imageCenter('voronoi')">
+                  <span class="text-mode text-cond">voronoi</span>
+                  <img src="image/voronoi.png" class="mi" alt="" loading="lazy">
+                </a>
+                <div class="mode-text">
                   voronoi cells separate notes, and light up with them
-                  <br>
                 </div>
               </div>
             </div>
-            <div class="ifc mic">
-              <img src="image/voronoi.png" id="idisp" alt="display mode: voronoi">
+          </div>
+          <div class="mic">
+            <a href="image/bar.png" id="ilink">
+              <img src="image/bar.png" id="idisp" alt="display mode: bar" loading="lazy" decoding="sync">
+            </a>
+            <div class="icap">
+              <span class="main-link text-cond" id="iname"></span>–
+              <span id="itext"></span>
             </div>
           </div>
         </div>
